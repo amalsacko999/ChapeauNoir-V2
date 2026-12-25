@@ -1,6 +1,10 @@
 require('dotenv').config();
 const { startBot } = require('./src/bot');
 
+process.on('unhandledRejection', function (e) {
+  console.error('Erreur ignorée :', e);
+});
+
 console.log(`
 ╔══════════════════════════════════════╗
 ║   🎩  ChapeauNoir WhatsApp Bot       ║

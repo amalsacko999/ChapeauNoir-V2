@@ -1003,15 +1003,9 @@ async function handleMemberCommand(sock, msg, command, args, senderId, groupId) 
 
     case '!agents': {
       var agentList = ai.listAgents();
-      var agentTxt = '╭━━━ *🤖 ÉQUIPE IA — CHAPEAU NOIR* ━━━
-┃
-';
+      var agentTxt = '╭━━━ *🤖 ÉQUIPE IA — CHAPEAU NOIR* ━━━\n┃\n';
       agentList.forEach(function(a) {
-        agentTxt += '┃ '+a.emoji+' *'+a.name+'*
-┃   └ '+a.role+'
-┃   └ Modèle: `'+a.model+'`
-┃
-';
+        agentTxt += '┃ '+a.emoji+' *'+a.name+'*\n┃   └ '+a.role+'\n┃   └ Modèle: `'+a.model+'`\n┃\n';
       });
       agentTxt += '╰━━━━━━━━━━━━━'+channelFooter();
       await sock.sendMessage(groupId, { text: agentTxt });
@@ -1020,23 +1014,14 @@ async function handleMemberCommand(sock, msg, command, args, senderId, groupId) 
 
     case '!aistats': {
       var stats = ai.getStats();
-      var statTxt = '╭━━━ *📊 STATS IA* ━━━
-┃
-'+
-        '┃ 📨 Total requêtes: *'+stats.total+'*
-'+
-        '┃ ✅ Taux succès: *'+stats.successRate+'*
-'+
-        '┃ ❌ Erreurs: *'+stats.errors+'*
-'+
-        '┃ 🕐 Dernière: '+(stats.lastRequest||'N/A')+'
-┃
-'+
-        '┃ *Par modèle:*
-';
+      var statTxt = '╭━━━ *📊 STATS IA* ━━━\n┃\n'+
+        '┃ 📨 Total requêtes: *'+stats.total+'*\n'+
+        '┃ ✅ Taux succès: *'+stats.successRate+'*\n'+
+        '┃ ❌ Erreurs: *'+stats.errors+'*\n'+
+        '┃ 🕐 Dernière: '+(stats.lastRequest||'N/A')+'\n┃\n'+
+        '┃ *Par modèle:*\n';
       Object.entries(stats.byModel).forEach(function(e) {
-        statTxt += '┃ • `'+e[0]+'`: '+e[1]+' requêtes
-';
+        statTxt += '┃ • `'+e[0]+'`: '+e[1]+' requêtes\n';
       });
       statTxt += '╰━━━━━━━━━━━━━'+channelFooter();
       await sock.sendMessage(groupId, { text: statTxt });
@@ -1046,17 +1031,11 @@ async function handleMemberCommand(sock, msg, command, args, senderId, groupId) 
     case '!ailogs': {
       var logs = ai.getRecentLogs(8);
       if (!logs.length) { await sock.sendMessage(groupId,{text:'📋 Aucun log disponible.'+channelFooter()}); break; }
-      var logTxt = '╭━━━ *📋 LOGS IA (8 derniers)* ━━━
-┃
-';
+      var logTxt = '╭━━━ *📋 LOGS IA (8 derniers)* ━━━\n┃\n';
       logs.forEach(function(l) {
-        logTxt += '┃ '+(l.success?'✅':'❌')+' *'+l.agent+'* → '+l.model+'
-'+
-          '┃   └ "'+l.question+'"
-'+
-          '┃   └ '+l.duration+' | '+l.ts.substring(11,19)+'
-┃
-';
+        logTxt += '┃ '+(l.success?'✅':'❌')+' *'+l.agent+'* → '+l.model+'\n'+
+          '┃   └ "'+l.question+'"\n'+
+          '┃   └ '+l.duration+' | '+l.ts.substring(11,19)+'\n┃\n';
       });
       logTxt += '╰━━━━━━━━━━━━━'+channelFooter();
       await sock.sendMessage(groupId, { text: logTxt });
@@ -1068,34 +1047,21 @@ async function handleMemberCommand(sock, msg, command, args, senderId, groupId) 
       var agentQuestion = args.slice(1).join(' ');
       var validAgents = Object.keys(ai.AGENTS);
       if (!agentKey || !validAgents.includes(agentKey)) {
-        var agentListTxt = '❌ Agent invalide.
-
-*Agents disponibles:*
-'+
-          validAgents.map(function(k){return '• `!agent '+k+'` — '+ai.AGENTS[k].emoji+' '+ai.AGENTS[k].role;}).join('
-')+
-          '
-
-*Ex:* !agent dev écris un scanner de ports en Python'+channelFooter();
+        var agentListTxt = '❌ Agent invalide.\n\n*Agents disponibles:*\n'+
+          validAgents.map(function(k){return '• `!agent '+k+'` — '+ai.AGENTS[k].emoji+' '+ai.AGENTS[k].role;}).join('\n')+
+          '\n\n*Ex:* !agent dev écris un scanner de ports en Python'+channelFooter();
         await sock.sendMessage(groupId,{text:agentListTxt});
         break;
       }
       if (!agentQuestion) {
         var ag = ai.AGENTS[agentKey];
-        await sock.sendMessage(groupId,{text:ag.emoji+' *'+ag.name+'* — '+ag.role+'
-Modèle: `'+ag.model+'`
-
-*Utilisation:* !agent '+agentKey+' [ta question]'+channelFooter()});
+        await sock.sendMessage(groupId,{text:ag.emoji+' *'+ag.name+'* — '+ag.role+'\nModèle: `'+ag.model+'`\n\n*Utilisation:* !agent '+agentKey+' [ta question]'+channelFooter()});
         break;
       }
       await sock.sendPresenceUpdate('composing', groupId);
       var agentReply = await ai.askAgent(agentKey, senderId, agentQuestion, memberName);
       await sock.sendMessage(groupId, {
-        text: '@'+senderId.split('@')[0]+'
-
-'+agentReply+'
-
-> 📡 '+config.channelLink,
+        text: '@'+senderId.split('@')[0]+'\n\n'+agentReply+'\n\n> 📡 '+config.channelLink,
         mentions: [senderId]
       });
       break;

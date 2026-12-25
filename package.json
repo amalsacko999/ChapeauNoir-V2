@@ -1,0 +1,20 @@
+{
+  "name": "chapeau-noir-bot",
+  "version": "2.1.0",
+  "description": "ChapeauNoir Bot WhatsApp v2.1 - IA Multi-Modèles by Mcamara",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "baileys": "6.7.23",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0",
+    "fs-extra": "^11.2.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
